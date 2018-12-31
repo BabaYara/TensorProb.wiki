@@ -58,4 +58,6 @@ sample  = std_normal.sample(10)  # draw a sample of size 10 from the std normal 
 sample_ = evaluate(sample)
 print("Sample", sample_)
 ```
-
+```output
+Sample [ 1.0668802   0.19454929 -0.53082895  0.09190083 -0.17753708 -0.91930884 -2.0777557   2.0391903   0.8028997  -0.9309037 ]
+```
