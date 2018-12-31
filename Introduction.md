@@ -1,0 +1,14 @@
+## An Introduction to Probabilistic Modelling using Tensorflow Probability
+
+The basic unit of a probabilistic program is the *stochastic function*. A **stochastic function** is an arbitrary python callable composed of: 
+- A deterministic python code
+- A set of primitive stochastic functions that call random number generators.
+
+A stochastic function as we will refer to it in this set of tutorials can be any Python object with a ` __call__() ` method, like a function or a method  with the distinguishing function of stochasticity. This means the python object should have the ability to return different values when called with the same arguments. 
+
+A model refers to a simplified representation of reality or an abstract description of some data generating process. Our primary aim in this first tutorial is to build such a model using simple stochastic functions. We will later see how expressing models as stochastic functions will allow us to 
+- compose, 
+- reuse
+- import 
+- serialize 
+our ideas like regular python callables.  
