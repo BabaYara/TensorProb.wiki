@@ -14,24 +14,20 @@ A model refers to a simplified representation of reality or an abstract descript
 our ideas like regular python callables.  
 
 ```python
-  import tensorflow_probability as tfp
-  import tensorflow as tf 
-  tfe = tf.contrib.eager
-  tf.enable_eager_execution()
+import tensorflow_probability as tfp
+import tensorflow as tf 
+tfe = tf.contrib.eager
+tf.enable_eager_execution()
 
-  tf.set_random_seed(0)
+tf.set_random_seed(0)
 
-  def evaluate(tensors):
+def evaluate(tensors):
     """Evaluates Tensor or EagerTensor to Numpy `ndarray`s.
-    Args:
-    tensors: Object of `Tensor` or EagerTensor`s; can be `list`, 
-   `tuple`,
-        `namedtuple` or combinations thereof.
+       Args:
+            tensors: Object of `Tensor` or EagerTensor`s; can be `list`, `tuple`, `namedtuple` or combinations thereof.
 
-    Returns:
-        ndarrays: Object with same structure as `tensors` except with 
-   `Tensor` or
-          `EagerTensor`s replaced by Numpy `ndarray`s.
+       Returns:
+            ndarrays: Object with same structure as `tensors` except with `Tensor` or `EagerTensor`s replaced by Numpy `ndarray`s.
     """
     if tf.executing_eagerly():
         return tf.contrib.framework.nest.pack_sequence_as(
