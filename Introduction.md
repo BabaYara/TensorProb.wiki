@@ -126,7 +126,38 @@ def geometric(p, t = None):
 
 print(geometric(0.5))
 ```
+
+```
 0
 ```
 
+Note that the names `x_0, x_1, x_2, etc` in geometric() are generated dynamically and that different executions can have different numbers of named random variables. 
+
+We are also free to define stochastic function that accept as input or produce as outputs other stochastic functions:
+
+```python
+def normal_product(loc, scale):
+    z1 = tfd.Normal(name = "z1", loc = loc, scale = scale).sample(1, name = "z1_")
+    z2 = tfd.Normal(name = "z2", loc = loc, scale = scale).sample(1, name = "z2_")
+    y  = z1 + z2
+    return y
+
+def make_normal_normal():
+    mu_latent = tfd.Normal(name = "mu_latent", loc = 0, scale = 1.0).sample(1, name = "mu_latent_")
+    fn        = lambda scale: normal_product(mu_latent, scale)
+    return fn
+
+print(make_normal_normal()(1.0))
 ```
+
+```
+tf.Tensor([[4.301923]], shape=(1, 1), dtype=float32)
+```
+Here `make_normal_normal()` is a stochastic function that takes one argument and which, upon execution, generates three named random variables. 
+
+The fact that tensorflow probability supports arbitrary python code like; iteration, recursion, higher order functions, etc; in conjunction with random control flow means that tfp stochastic functions are universal, *i.e* they can be used to represent any computable probability distribution. As we will see in subsequent tutorials, this is incredible powerful. 
+
+It is worth emphasizing that this is one reason why tdp is built on top of tensorflow: dynamic computational graphs are an important ingredient in allowing for universal models that can benefit from GPU-accelerated tensor maths. 
+
+### Next Steps
+We have shown how we can use stochastic functions and primitive distributions to represent models in tensorflow probability. In order to learn models from data and reason about them, we need to be able to do inference. This is the subject of the next tutorial. 
