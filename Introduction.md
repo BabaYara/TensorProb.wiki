@@ -40,3 +40,6 @@ our ideas like regular python callables.
              for t in tf.contrib.framework.nest.flatten(tensors)])
     return sess.run(tensors)
 ```
+
+## Primitive Stochastic Functions
+Primitive stochastic functions or distributions are an important class of stochastic functions for which we can explicitly compute the probability of an outcome. As of tensorflow_probability 0.5, a large collection of probability distributions and related statistics are housed inside the tfp.distributions subclass. You can also create your own custom probability distribution using *tfp.bijectors*. Bijectors are reversible and composable transformations of random variables allowing us to define a new distribution as some deterministic transformation of a more primitive distribution/stochastic function.  
