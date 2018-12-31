@@ -42,11 +42,20 @@ Primitive stochastic functions or distributions are an important class of stocha
 
 Using primitive stochastic functions is easy. For example, we can draw 10 samples from the standard normal distribution; N(0,1):
 ```python
-   tfd = tfp.distributions 
+tfd = tfp.distributions 
 
-   loc   = 0.0                   # mean 
-   scale = 1.0                   # standard deviation
+loc   = 0.0                                         # mean 
+scale = 1.0                                         # standard deviation
 
-   std_normal = tfd.Normal(loc = loc, scale = scale)   # create a 
-   standard normal distribution object
+std_normal = tfd.Normal(loc = loc, scale = scale)   # create a 
+standard normal distribution object
 ```
+Here, tfd.Normal is an instance of a tfp.distribution subclass that takes parameters (sufficient statistics) and returns an object with a sample; (sample), prob; (probability) and log_prob; (log probability) methods. 
+
+```python
+# A stochastic function is a callable function which we can sample from:
+sample  = std_normal.sample(10)  # draw a sample of size 10 from the std normal distribution
+sample_ = evaluate(sample)
+print("Sample", sample_)
+```
+
