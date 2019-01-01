@@ -20,21 +20,6 @@ tfe = tf.contrib.eager
 tf.enable_eager_execution()
 
 tf.set_random_seed(0)
-
-def evaluate(tensors):
-    """Evaluates Tensor or EagerTensor to Numpy `ndarray`s.
-       Args:
-            tensors: Object of `Tensor` or EagerTensor`s; can be `list`, `tuple`, `namedtuple` or combinations thereof.
-
-       Returns:
-            ndarrays: Object with same structure as `tensors` except with `Tensor` or `EagerTensor`s replaced by Numpy `ndarray`s.
-    """
-    if tf.executing_eagerly():
-        return tf.contrib.framework.nest.pack_sequence_as(
-            tensors,
-            [t.numpy() if tf.contrib.framework.is_tensor(t) else t
-             for t in tf.contrib.framework.nest.flatten(tensors)])
-    return sess.run(tensors)
 ```
 
 ## Primitive Stochastic Functions
@@ -54,12 +39,12 @@ Here, tfd.Normal is an instance of a tfp.distribution subclass that takes parame
 
 ```python
 # A stochastic function is a callable function which we can sample from:
-sample  = std_normal.sample(10)  # draw a sample of size 10 from the std normal distribution
-sample_ = evaluate(sample)
+sample_ = std_normal.sample(10)  # draw a sample of size 10 from the std normal distribution
 print("Sample", sample_)
 ```
 ```output
-Sample [ 1.0668802   0.19454929 -0.53082895  0.09190083 -0.17753708 -0.91930884   -2.0777557   2.0391903   0.8028997  -0.9309037 ]
+Sample tf.Tensor(
+[ 1.5110626   0.42292207 -0.41969493 -1.0360372  -1.2368279   0.47027302   -0.01397488  1.1888583   0.60253334  0.5997111 ], shape=(10,), dtype=float32)
 ```
 
 ## A Simple Model
@@ -84,13 +69,12 @@ Let us think through the function line by line.
 First, in line 2, we define a binary random variable, "cloudy", which is given by a random draw from the Bernoulli distribution. A Bernoulli distribution is parameterised by a single variable, rate of success, which we set to 30%. In line 3, we define a weather string which is equal to *cloudy* if our random draw from the Bernoulli distribution was a success and equal to *sunny* if it was not. According to our model, it is cloudy 30% of the time and sunny 70% of the time. In line 3, we set the mean temperature to 55 degrees if it is cloudy and to 75 degrees if it is sunny. We define the respective standard deviations in line 5. Finally, we draw a temperature reading from the *normal distribution* with a mean and standard deviation conditional on cloud cover; sunny or cloudy. 
 
 ```python 
-sample  = weather()
-sample_ = evaluate(sample)
+sample_ = weather()
 print("Sample from the weather model  :", sample_)
 ```  
 
 ```
-Sample from the weather model  : ('sunny', array([47.938072], dtype=float32))
+Sample from the weather model  : ('cloudy', array([71.1399], dtype=float32))
 ```
 
 Just like a call to a tfd object, our weather model returns draws (samples) from a *weather distribution*. Repeatedly running the function returns different weather estimates which are relative high if it is sunny and low if it is cloudy. 
