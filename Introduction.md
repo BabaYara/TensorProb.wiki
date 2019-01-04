@@ -76,24 +76,32 @@ def weather():
     cloudy     = tfd.Bernoulli(name = "cloudy", probs = 0.30).sample(1)    # draw a single sample from a bernoulli dist. with success rate of 30%
     weather    = "cloudy" if cloudy.numpy() == 1.0 else "sunny"            # if sample is success, weather is cloudy, if not, weather is sunny
     
-    mean_temp  = {"cloudy": 55.00, "sunny": 75.00}[weather]
+    mean_temp  = {"cloudy": 55.00, "sunny": 75.00}[weather]                
     scale_temp = {"cloudy": 10.00, "sunny": 15.00}[weather]
     
-    temp = tfd.Normal(name = "temp", loc = mean_temp, scale = scale_temp).sample(1)
+    temp = tfd.Normal(name = "temp", loc = mean_temp, scale = scale_temp)
     return weather, temp.numpy()  
 ```  
 
-Let us think through the function line by line. 
-First, in line 2, we define a binary random variable, "cloudy", which is given by a random draw from the Bernoulli distribution. A Bernoulli distribution is parameterised by a single variable, rate of success, which we set to 30%. In line 3, we define a weather string which is equal to *cloudy* if our random draw from the Bernoulli distribution was a success and equal to *sunny* if it was not. According to our model, it is cloudy 30% of the time and sunny 70% of the time. In line 3, we set the mean temperature to 55 degrees if it is cloudy and to 75 degrees if it is sunny. We define the respective standard deviations in line 5. Finally, we draw a temperature reading from the *normal distribution* with a mean and standard deviation conditional on cloud cover; sunny or cloudy. 
+Let us think through the model line by line. 
+First, in line 2, we define a binary random variable, "cloudy", which is given by a random draw from the Bernoulli distribution. A Bernoulli distribution is parameterised by a single variable, rate of success, which we set to 30%. In line 3, we define a weather string which is equal to *cloudy* if our random draw from the Bernoulli distribution was a success and equal to *sunny* if it was not. According to our model, it is cloudy 30% of the time and sunny 70% of the time. In line 3, we set the mean temperature to 55 degrees if it is cloudy and to 75 degrees if it is sunny. We define the respective standard deviations in line 5. Finally, we return a stochastic function which can sample from the space of our temperature model and answer simple probabilistic questions conditional on cloud cover; sunny or cloudy. 
+
 
 ```python 
-sample_ = weather()
-print("Sample from the weather model  :", sample_)
-```  
+import matplotlib.pyplot as plt
+from IPython.core.pylabtools import figsize
 
-```
-Sample from the weather model  : ('cloudy', array([71.1399], dtype=float32))
-```
+_, weather_model = weather()
+
+weather_samples_ = weather_model.sample(1000000).numpy()
+
+plt.figure(figsize(12.5, 4))
+plt.title("Sample distribution of Weather Model")
+plt.xlabel("Weather Realizations")
+plt.ylabel("Frequencies")
+plt.hist(weather_samples_, bins = 1000, histtype = "stepfilled");
+```  
+![Sample Distribution of Weather Model](https://imgur.com/srptVjB)
 
 Just like a call to a tfd object, our weather model returns draws (samples) from a *weather distribution*. Repeatedly running the function returns different weather estimates which are relative high if it is sunny and low if it is cloudy. 
 
