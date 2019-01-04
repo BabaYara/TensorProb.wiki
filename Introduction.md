@@ -33,8 +33,7 @@ tfd = tfp.distributions
 loc   = 0.0                                         # mean 
 scale = 1.0                                         # standard deviation
 
-std_normal = tfd.Normal(loc = loc, scale = scale)   # create a 
-standard normal distribution object
+std_normal = tfd.Normal(loc = loc, scale = scale)   # create a standard normal distribution object
 
 ## <tfp.distributions.Normal 'Normal/' batch_shape=() event_shape=() dtype=float32>
 ```
