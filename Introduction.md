@@ -24,7 +24,7 @@ tf.set_random_seed(0)
 ```
 
 ## Primitive Stochastic Functions
-Primitive stochastic functions are an important class of stochastic functions that come baked into tensorflow probability. As of tensorflow_probability 0.5, these primitive functions are housed inside the tfp.distributions subclass. From this primitive class, you can create your own custom probability distribution using *tfp.bijectors*. Bijectors are reversible and composable transformations of random variables allowing us to define a new distribution as some deterministic transformation of a more primitive distribution/stochastic function.  
+Primitive stochastic functions are an important class of stochastic functions that come baked into tensorflow probability. As of tensorflow_probability 0.5, these primitive functions are housed inside the `tfp.distributions` subclass. From this primitive class, you can create your own custom probability distribution using *tfp.bijectors*. Bijectors are reversible and composable transformations of random variables allowing us to define a new distribution as some deterministic transformation of a more primitive distribution/stochastic function.  
 
 Using primitive stochastic functions is easy. For example, we can draw 10 samples from the standard normal distribution; N(0,1):
 ```python
