@@ -104,8 +104,6 @@ plt.savefig("fig01.png")
 ```  
 ![Sample Distribution of Weather Model](https://i.imgur.com/BblQR11.png)
 
-[Imgur](https://i.imgur.com/BblQR11.png)
-
 Just like a call to a tfd object, our weather model returns draws (samples) from a *weather distribution*. Repeatedly running the function returns different weather estimates which are relative high if it is sunny and low if it is cloudy. 
 
 **weather** is more than a simple tfd object because it is specified as a joint probability distribution over two named random variables; *cloudy and sunny*. By defining our model as a composition of probability distributions, we can reason about the whole model using the tools of probability theory. For example, we can ask, "if I observe a temperature of 70 degrees, how likely is it to be a cloudy day?"
