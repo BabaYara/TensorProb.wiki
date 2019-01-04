@@ -96,10 +96,11 @@ _, weather_model = weather()
 weather_samples_ = weather_model.sample(1000000).numpy()
 
 plt.figure(figsize(12.5, 4))
-plt.title("Sample distribution of Weather Model")
+plt.title("Sample Distribution of Weather Model")
 plt.xlabel("Weather Realizations")
 plt.ylabel("Frequencies")
-plt.hist(weather_samples_, bins = 1000, histtype = "stepfilled");
+plt.hist(weather_samples_, bins = 1000, histtype = "stepfilled")
+plt.savefig("fig01.png")
 ```  
 ![Sample Distribution of Weather Model](https://imgur.com/srptVjB)
 
