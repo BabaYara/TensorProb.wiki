@@ -14,6 +14,7 @@ Our interest in python stochastic functions is to used them in creating Bayesian
 our ideas like regular python callables.  
 
 ```python
+from tensorflow_probability import edward2 as ed
 import tensorflow_probability as tfp
 import tensorflow as tf 
 tfe = tf.contrib.eager
