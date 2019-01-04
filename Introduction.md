@@ -76,11 +76,11 @@ def weather():
     cloudy     = tfd.Bernoulli(name = "cloudy", probs = 0.30).sample(1)    # draw a single sample from a bernoulli dist. with success rate of 30%
     weather    = "cloudy" if cloudy.numpy() == 1.0 else "sunny"            # if sample is success, weather is cloudy, if not, weather is sunny
     
-    mean_temp  = {"cloudy": 55.00, "sunny": 75.00}[weather]                
+    mean_temp  = {"cloudy": 35.00, "sunny": 75.00}[weather]                
     scale_temp = {"cloudy": 10.00, "sunny": 15.00}[weather]
     
     temp = tfd.Normal(name = "temp", loc = mean_temp, scale = scale_temp)
-    return weather, temp.numpy()  
+    return weather, temp
 ```  
 
 Let us think through the model line by line. 
@@ -100,13 +100,14 @@ plt.title("Sample Distribution of Weather Model")
 plt.xlabel("Weather Realizations")
 plt.ylabel("Frequencies")
 plt.hist(weather_samples_, bins = 1000, histtype = "stepfilled")
-plt.savefig("fig01.png")
+plt.show()
 ```  
 ![Sample Distribution of Weather Model](https://i.imgur.com/BblQR11.png)
 
-Just like a call to a tfd object, our weather model returns draws (samples) from a *weather distribution*. Repeatedly running the function returns different weather estimates which are relative high if it is sunny and low if it is cloudy. 
+Intuitively we would have expected the model to have two peaks at 35.00 and 75.00. But it is worth remembering that it is sunny 70 percent of the time. This combined with the high variability around the two means leads to the image above. Main takeaway, composability can lead to non-intuitive and rich outcomes. 
 
-**weather** is more than a simple tfd object because it is specified as a joint probability distribution over two named random variables; *cloudy and sunny*. By defining our model as a composition of probability distributions, we can reason about the whole model using the tools of probability theory. For example, we can ask, "if I observe a temperature of 70 degrees, how likely is it to be a cloudy day?"
+
+**weather** is more than a simple tfd object because it is specified as a joint probability distribution over two primitive random variables. By defining our model as a composition of probability distributions, we can reason about the whole model using the tools of probability theory. For example, we can ask, "if I observe a temperature of 70 degrees, how likely is it to be a cloudy day?"
 
 ## Universality: Stochastic Recursion, Higher-Order Stochastic Functions and Random Control Flow
 
