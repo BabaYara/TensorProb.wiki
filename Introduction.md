@@ -4,7 +4,7 @@ The basic unit of a probabilistic program is the *stochastic function*. A **stoc
 - A deterministic python code
 - A set of primitive stochastic functions that call random number generators.
 
-A stochastic function as we will refer to it in this set of tutorials can be any Python object with a ` __call__() ` method, like a function or a method  with the distinguishing function of stochasticity. This means the python object should have the ability to return different values when called with the same arguments. 
+A stochastic function as we will refer to it going forward is a Python object with sample and probability methods. Mathematical stochastic variables are defined on some event space and map these events to the real line. Our python equivalent stochastic variable is defined over some subset of the Borel reals and so we can sample from it. The `sample` method returns real numbers which represent events in the event space. The `probability` method takes real numbers that represent events in the event space and returns a number that tells us how probable the inputs are. 
 
 A model refers to a simplified representation of reality or an abstract description of some data generating process. Our primary aim in this first tutorial is to build such a model using simple stochastic functions. We will later see how expressing models as stochastic functions will allow us to 
 - compose, 
