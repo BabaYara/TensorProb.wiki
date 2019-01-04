@@ -65,9 +65,9 @@ std_normal.prob([1.0])                 # P[x <= 1.0] = ?
 
 As, tfd.Normal is an instance of a tfp.distribution subclass that takes a location and scale parameter and returns a normally distributed random function.
 
-## A Simple Model
+## A Simple Probabilistic Model
 
-All probabilistic programs are built up by composing stochastic functions and deterministic computations. Since we are ultimately interested in probabilistic programming because we want to model things in the real world, let us begin the journey with a concrete example fo a simple model.
+All probabilistic programs are compositional objects. They are built from primitive stochastic functions and deterministic transformations. Since we are ultimately interested in probabilistic programming because we want to model things in the real world, let us begin the journey with a concrete example of a simple model.
 
 Suppose we have a dataset with daily mean temperatures and cloud cover. We want to reason about how temperature interacts with cloud cover conditional on it being sunny or cloudy. A simple stochastic function that describes this simplified form of reality is given by:
 
