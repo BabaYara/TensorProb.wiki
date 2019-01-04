@@ -34,11 +34,28 @@ loc   = 0.0                                         # mean
 scale = 1.0                                         # standard deviation
 
 std_normal = tfd.Normal(loc = loc, scale = scale)   # create a standard normal distribution object
+std_normal
 
 ## <tfp.distributions.Normal 'Normal/' batch_shape=() event_shape=() dtype=float32>
 ```
 
- we can draw 10 samples from the standard normal distribution; N(0,1):
+Just like a mathematical random variable, we can sample from this random variable:
+
+
+```python
+std_normal.sample([1])                 # Draw a single sample from the standard normal distribution object
+
+## <tf.Tensor: id=23, shape=(1,), dtype=float32, numpy=array([1.5110626], dtype=float32)>
+```
+
+Say we observe some random variable produce the number `1.0`. We may interested in asking the question, "what is the probability this number was produced by our random function (the *standard normal variable*)? To answer this question:
+
+ ```python
+std_normal.prob([1.0])                 # P[x = 1.0] = ?
+
+## <tf.Tensor: id=180, shape=(1,), dtype=float32, numpy=array([0.24197072], dtype=float32)>
+```
+
 Here, tfd.Normal is an instance of a tfp.distribution subclass that takes parameters (sufficient statistics) and returns an object with a sample; (sample), prob; (probability) and log_prob; (log probability) methods. 
 
 ```python
