@@ -102,7 +102,7 @@ plt.ylabel("Frequencies")
 plt.hist(weather_samples_, bins = 1000, histtype = "stepfilled")
 plt.savefig("fig01.png")
 ```  
-![Sample Distribution of Weather Model](https://imgur.com/srptVjB)
+![Sample Distribution of Weather Model](https://imgur.com/a/mpqs6G9)
 
 Just like a call to a tfd object, our weather model returns draws (samples) from a *weather distribution*. Repeatedly running the function returns different weather estimates which are relative high if it is sunny and low if it is cloudy. 
 
