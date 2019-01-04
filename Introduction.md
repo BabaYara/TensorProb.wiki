@@ -69,11 +69,11 @@ As, tfd.Normal is an instance of a tfp.distribution subclass that takes a locati
 
 All probabilistic programs are compositional objects. They are built from primitive stochastic functions and deterministic transformations. Since we are ultimately interested in probabilistic programming because we want to model things in the real world, let us begin the journey with a concrete example of a simple model.
 
-Suppose we have a dataset with daily mean temperatures and cloud cover. We want to reason about how temperature interacts with cloud cover conditional on it being sunny or cloudy. A simple stochastic function that describes this simplified form of reality is given by:
+Suppose we have a dataset with daily mean temperatures and cloud cover. Before we bring the data to our model, we ant to reason about how temperature can interact with cloud cover. This is to say how might temperature be affected if it is sunny or cloudy. A simple stochastic function that describes this simplified form of reality is given by:
 
 ```python
 def weather():
-    cloudy     = tfd.Bernoulli(name = "cloudy", probs = 0.30).sample(1)                             # draw a single sample from a bernoulli dist. with success rate of 30%
+    cloudy     = tfd.Bernoulli(name = "cloudy", probs = 0.30).sample(1)    # draw a single sample from a bernoulli dist. with success rate of 30%
     weather    = "cloudy" if cloudy.numpy() == 1.0 else "sunny"            # if sample is success, weather is cloudy, if not, weather is sunny
     
     mean_temp  = {"cloudy": 55.00, "sunny": 75.00}[weather]
