@@ -33,7 +33,7 @@ tfd = tfp.distributions
 loc   = 0.0                                         # mean 
 scale = 1.0                                         # standard deviation
 
-std_normal = tfd.Normal(loc = loc, scale = scale)   # create a standard normal distribution object
+std_normal = tfd.Normal(loc = loc, scale = scale)   # Normal(0, 1)
 std_normal
 
 ## <tfp.distributions.Normal 'Normal/' batch_shape=() event_shape=() dtype=float32>
@@ -55,18 +55,15 @@ std_normal.prob([1.0])                 # P[x = 1.0] = ?
 
 ## <tf.Tensor: id=180, shape=(1,), dtype=float32, numpy=array([0.24197072], dtype=float32)>
 ```
+Similarly, we can ask, "What is the probability of observing 1.0 or number less than that given we are sampling from a standard normal variable":
 
-Here, tfd.Normal is an instance of a tfp.distribution subclass that takes parameters (sufficient statistics) and returns an object with a sample; (sample), prob; (probability) and log_prob; (log probability) methods. 
+ ```python
+std_normal.prob([1.0])                 # P[x <= 1.0] = ?
 
-```python
-# A stochastic function is a callable function which we can sample from:
-sample_ = std_normal.sample(10)  # draw a sample of size 10 from the std normal distribution
-print("Sample", sample_)
+## <tf.Tensor: id=201, shape=(1,), dtype=float32, numpy=array([0.8413447], dtype=float32)>
 ```
-```output
-Sample tf.Tensor(
-[ 1.5110626   0.42292207 -0.41969493 -1.0360372  -1.2368279   0.47027302   -0.01397488  1.1888583   0.60253334  0.5997111 ], shape=(10,), dtype=float32)
-```
+
+As, tfd.Normal is an instance of a tfp.distribution subclass that takes a location and scale parameter and returns a normally distributed random function.
 
 ## A Simple Model
 
